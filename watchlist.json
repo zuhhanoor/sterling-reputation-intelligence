@@ -1,0 +1,252 @@
+[
+  {
+    "profile_id": "0aa99e39ee4a",
+    "order": 1,
+    "person_name": "Elon Musk",
+    "known_for": "Tesla, SpaceX, xAI",
+    "category": "Technology",
+    "search_terms": [
+      "Elon Musk"
+    ]
+  },
+  {
+    "profile_id": "84696fb64613",
+    "order": 2,
+    "person_name": "Jeff Bezos",
+    "known_for": "Amazon, Blue Origin",
+    "category": "Technology",
+    "search_terms": [
+      "Jeff Bezos"
+    ]
+  },
+  {
+    "profile_id": "17f8b4c12a01",
+    "order": 3,
+    "person_name": "Larry Page",
+    "known_for": "Google (Alphabet)",
+    "category": "Technology",
+    "search_terms": [
+      "Larry Page"
+    ]
+  },
+  {
+    "profile_id": "562a1ddea4b8",
+    "order": 4,
+    "person_name": "Sergey Brin",
+    "known_for": "Google (Alphabet)",
+    "category": "Technology",
+    "search_terms": [
+      "Sergey Brin"
+    ]
+  },
+  {
+    "profile_id": "3957d14a1230",
+    "order": 5,
+    "person_name": "Mark Zuckerberg",
+    "known_for": "Meta",
+    "category": "Technology",
+    "search_terms": [
+      "Mark Zuckerberg"
+    ]
+  },
+  {
+    "profile_id": "16e038f32721",
+    "order": 6,
+    "person_name": "Larry Ellison",
+    "known_for": "Oracle",
+    "category": "Technology",
+    "search_terms": [
+      "Larry Ellison"
+    ]
+  },
+  {
+    "profile_id": "ecd7b976fdf1",
+    "order": 7,
+    "person_name": "Jensen Huang",
+    "known_for": "Nvidia",
+    "category": "Technology",
+    "search_terms": [
+      "Jensen Huang"
+    ]
+  },
+  {
+    "profile_id": "6be9b8ceef45",
+    "order": 8,
+    "person_name": "Warren Buffett",
+    "known_for": "Berkshire Hathaway",
+    "category": "Finance",
+    "search_terms": [
+      "Warren Buffett"
+    ]
+  },
+  {
+    "profile_id": "d30b260bac3e",
+    "order": 9,
+    "person_name": "Michael Dell",
+    "known_for": "Dell Technologies",
+    "category": "Technology",
+    "search_terms": [
+      "Michael Dell"
+    ]
+  },
+  {
+    "profile_id": "2e2b3074afd6",
+    "order": 10,
+    "person_name": "Steve Ballmer",
+    "known_for": "Microsoft, LA Clippers",
+    "category": "Technology",
+    "search_terms": [
+      "Steve Ballmer"
+    ]
+  },
+  {
+    "profile_id": "1ff16244d1c4",
+    "order": 11,
+    "person_name": "Bill Gates",
+    "known_for": "Microsoft, Gates Foundation",
+    "category": "Technology",
+    "search_terms": [
+      "Bill Gates"
+    ]
+  },
+  {
+    "profile_id": "b3bc28f418d5",
+    "order": 12,
+    "person_name": "Michael Bloomberg",
+    "known_for": "Bloomberg LP",
+    "category": "Media",
+    "search_terms": [
+      "Michael Bloomberg"
+    ]
+  },
+  {
+    "profile_id": "2319facbffe2",
+    "order": 13,
+    "person_name": "Alice Walton",
+    "known_for": "Walmart, Crystal Bridges Museum",
+    "category": "Retail",
+    "search_terms": [
+      "Alice Walton"
+    ]
+  },
+  {
+    "profile_id": "a64c6240eaae",
+    "order": 14,
+    "person_name": "Jim Walton",
+    "known_for": "Walmart",
+    "category": "Retail",
+    "search_terms": [
+      "Jim Walton"
+    ]
+  },
+  {
+    "profile_id": "285ab9e09465",
+    "order": 15,
+    "person_name": "Rob Walton",
+    "known_for": "Walmart, Denver Broncos",
+    "category": "Retail",
+    "search_terms": [
+      "Rob Walton"
+    ]
+  },
+  {
+    "profile_id": "c155ecac4182",
+    "order": 16,
+    "person_name": "Julia Koch",
+    "known_for": "Koch, Inc.",
+    "category": "Industry",
+    "search_terms": [
+      "Julia Koch"
+    ]
+  },
+  {
+    "profile_id": "55420a946814",
+    "order": 17,
+    "person_name": "Charles Koch",
+    "known_for": "Koch, Inc.",
+    "category": "Industry",
+    "search_terms": [
+      "Charles Koch"
+    ]
+  },
+  {
+    "profile_id": "699e03d1f7c4",
+    "order": 18,
+    "person_name": "Phil Knight",
+    "known_for": "Nike",
+    "category": "Consumer goods",
+    "search_terms": [
+      "Phil Knight"
+    ]
+  },
+  {
+    "profile_id": "8fdedc414f13",
+    "order": 19,
+    "person_name": "Ken Griffin",
+    "known_for": "Citadel",
+    "category": "Finance",
+    "search_terms": [
+      "Ken Griffin"
+    ]
+  },
+  {
+    "profile_id": "6d78fc0eff96",
+    "order": 20,
+    "person_name": "Jeff Yass",
+    "known_for": "Susquehanna",
+    "category": "Finance",
+    "search_terms": [
+      "Jeff Yass"
+    ]
+  },
+  {
+    "profile_id": "5211a450bd8d",
+    "order": 21,
+    "person_name": "Miriam Adelson",
+    "known_for": "Las Vegas Sands",
+    "category": "Leisure",
+    "search_terms": [
+      "Miriam Adelson"
+    ]
+  },
+  {
+    "profile_id": "59addaa066f8",
+    "order": 22,
+    "person_name": "Jacqueline Mars",
+    "known_for": "Mars, Inc.",
+    "category": "Consumer goods",
+    "search_terms": [
+      "Jacqueline Mars"
+    ]
+  },
+  {
+    "profile_id": "e7643092916b",
+    "order": 23,
+    "person_name": "John Mars",
+    "known_for": "Mars, Inc.",
+    "category": "Consumer goods",
+    "search_terms": [
+      "John Mars"
+    ]
+  },
+  {
+    "profile_id": "8416df2de7b2",
+    "order": 24,
+    "person_name": "Alain Wertheimer",
+    "known_for": "Chanel",
+    "category": "Fashion",
+    "search_terms": [
+      "Alain Wertheimer"
+    ]
+  },
+  {
+    "profile_id": "536e2f1eb423",
+    "order": 25,
+    "person_name": "Gerard Wertheimer",
+    "known_for": "Chanel",
+    "category": "Fashion",
+    "search_terms": [
+      "Gerard Wertheimer"
+    ]
+  }
+]

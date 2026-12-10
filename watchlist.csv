@@ -1,0 +1,26 @@
+order,person_name,known_for,category
+1,Elon Musk,"Tesla, SpaceX, xAI",Technology
+2,Jeff Bezos,"Amazon, Blue Origin",Technology
+3,Larry Page,Google (Alphabet),Technology
+4,Sergey Brin,Google (Alphabet),Technology
+5,Mark Zuckerberg,Meta,Technology
+6,Larry Ellison,Oracle,Technology
+7,Jensen Huang,Nvidia,Technology
+8,Warren Buffett,Berkshire Hathaway,Finance
+9,Michael Dell,Dell Technologies,Technology
+10,Steve Ballmer,"Microsoft, LA Clippers",Technology
+11,Bill Gates,"Microsoft, Gates Foundation",Technology
+12,Michael Bloomberg,Bloomberg LP,Media
+13,Alice Walton,"Walmart, Crystal Bridges Museum",Retail
+14,Jim Walton,Walmart,Retail
+15,Rob Walton,"Walmart, Denver Broncos",Retail
+16,Julia Koch,"Koch, Inc.",Industry
+17,Charles Koch,"Koch, Inc.",Industry
+18,Phil Knight,Nike,Consumer goods
+19,Ken Griffin,Citadel,Finance
+20,Jeff Yass,Susquehanna,Finance
+21,Miriam Adelson,Las Vegas Sands,Leisure
+22,Jacqueline Mars,"Mars, Inc.",Consumer goods
+23,John Mars,"Mars, Inc.",Consumer goods
+24,Alain Wertheimer,Chanel,Fashion
+25,Gerard Wertheimer,Chanel,Fashion
