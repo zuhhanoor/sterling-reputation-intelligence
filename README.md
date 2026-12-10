@@ -1,96 +1,80 @@
-STERLING - reputation intelligence for public figures (working prototype)
-=========================================================================
+# STERLING — Reputation Intelligence for Public Figures (Working Prototype)
 
-Sterling reads public news about 25 public figures, gives each story points from
--2 to +2, turns that into a standing from 0 to 100, and lets a team write replies
-that only go out after an approver signs them off.
+**Sterling** monitors public news for 25 high-profile public figures, scores each story from **-2 to +2**, computes a smoothed reputation standing from **0 to 100**, and provides a role-based dashboard where analysts draft responses that only publish after an approver signs them off.
 
-Everything runs on this laptop. Python is the only thing you need to install.
+Everything runs locally with **Python**—no external database or complex setup required.
 
------------
+---
 
-1. START IT
+## 1. Quick Start
 
-Windows:  double-click  start_windows.bat
-          (if a blue "Windows protected your PC" box appears: More info > Run anyway)
-Mac:      open Terminal in this folder and type:  python3 backend_server.py
-          (or double-click start_mac.command; if blocked: right-click > Open > Open)
-Manual:   open a command window in this folder and type:  python backend_server.py
+* **Windows:** Double-click `start_windows.bat` *(if Windows SmartScreen appears, click **More info > Run anyway**)*.
+* **macOS:** Open Terminal in the project folder and run `python3 backend_server.py` *(or right-click `start_mac.command` > **Open**)*.
+* **Manual (Linux/Windows/Mac):**
+  ```bash
+  python backend_server.py
+  ```
 
-Keep the black server window open. Closing it switches Sterling off.
+Keep the terminal window open while using Sterling. Once running, open:
+* **Public Website:** `http://127.0.0.1:8000`
+* **Management Dashboard:** `http://127.0.0`
 
-Website:    http://127.0.0.1:8000
-Dashboard:  http://127.0.0.1:8000/dashboard
+---
 
----------------------------
-2. SIGN IN TO THE DASHBOARD
+## 2. Demo Dashboard Accounts
 
-  admin    / sterling123    Approver: can see everything and approve drafts
-  analyst  / analyst123     Viewer: can see everything and write drafts, cannot approve
+| Role | Username | Password | Permissions |
+| :--- | :--- | :--- | :--- |
+| **Approver** | `admin` | `sterling123` | View all data, review, and approve response drafts |
+| **Analyst** | `analyst` | `analyst123` | View all data and write response drafts (cannot approve) |
 
-------------------------------
-3. WHAT HAPPENS WHEN IT STARTS
+---
 
-- First start only: creates the database file sterling.db with the 25 people,
-  5 sample stories (marked "Sample"), 1 sample draft and the two accounts.
-- About 20 seconds after starting, it collects real news from Google News for all
-  25 people (takes about a minute), then again every 30 minutes. Needs internet.
-  Without internet it says so on the News collection page and tries again later.
-- On any person's page, "Collect news now" fetches that one person immediately.
+## 3. How It Works
 
--------------------------
+1. **Database Initialization:** On first launch, Sterling automatically creates `sterling.db` preloaded with 25 watchlist figures, 5 sample stories, 1 sample draft, and both demo accounts.
+2. **Automated News Collection:** ~20 seconds after startup (and every 30 minutes thereafter), `news_collector.py` fetches live Google News headlines for all 25 figures and filters duplicates.
+3. **On-Demand Updates:** Click **"Collect news now"** on any individual profile page to fetch fresh stories immediately.
+4. **Clean Reset:** Stop the server, delete `sterling.db`, and restart to restore the clean initial state.
 
-4. RESET TO A CLEAN START
+---
 
-Close the server window, delete the file  sterling.db  in this folder, start again.
+## 4. Scoring & Standing Formula
 
-----------------------
-5. WHAT EACH FILE DOES
+* **Story Tone Score (`-2` to `+2`):** Calculated from positive minus negative tone indicators, capped at `±2` (`+2` Strongly Positive, `+1` Positive, `0` Neutral, `-1` Negative, `-2` Strongly Negative).
+* **Reputation Standing (`0` to `100`):** Evaluated across a person's latest 50 stories using a smoothed ratio so single outlier articles do not skew the score:
 
-backend_server.py      The server: sends the pages, answers the /api/ links, checks sign-in
-database.py            The tables, the sample data, storing stories, the standing formula
-tone_analyzer.py       Decides positive / neutral / negative and records why
-news_collector.py      Reads Google News every 30 minutes and skips duplicates
-auth.py                Passwords (stored only as salted hashes), sessions, roles
-web/index.html         The public website (site.js runs its live statement and form)
-web/login.html         The sign-in page
-web/dashboard.html     The dashboard (dashboard.js runs every dashboard page)
-web/sterling.css       The shared design: colours, type, layout
-web/effects.js         The starfield background, tilting cards and scroll effects
-data/                  The watchlist of 25 people (chosen from Forbes billionaire lists)
-prototypes/            The two early stand-alone test scripts (phase 2 and phase 3)
+$$\text{Standing} = 50 + 50 \times \frac{P - N}{P + N + 2}$$
 
------------------------
-6. HOW THE NUMBERS WORK
+*(where $P$ = total positive points and $N$ = total negative points)*
 
-Story points: every story gets points from -2 to +2.
-  +2 strongly positive, +1 positive, 0 neutral, -1 negative, -2 strongly negative.
-  The points are the positive tone words minus the negative ones, capped at 2.
+| Score Range | Standing Label |
+| :--- | :--- |
+| **70 – 100** | Strong |
+| **56 – 69** | Positive |
+| **45 – 55** | Balanced |
+| **31 – 44** | Strained |
+| **0 – 30** | Under Pressure |
 
-Standing (0 to 100), over a person's latest 50 stories:
-  P = all positive points added up, N = all negative points added up
-  standing = 50 + 50 x (P - N) / (P + N + 2)
-  50 = balanced. Above 50 leans positive, below 50 leans negative.
-  The "+ 2" stops one or two stories from pushing anyone straight to 0 or 100.
-  Labels: 70+ Strong, 56-69 Positive, 45-55 Balanced, 31-44 Strained, 0-30 Under pressure.
+---
 
-Net worth and ranks are not shown: they change daily and are not part of reputation.
+## 5. Project Structure
 
-An older sterling.db (from an earlier version) is upgraded automatically on start:
-the watchlist is refreshed and every stored story is re-scored with the current rules.
+* `backend_server.py` — HTTP server, REST API endpoints (`/api/...`), and session authentication
+* `database.py` — SQLite schema, sample data seeding, story storage, and standing calculations
+* `tone_analyzer.py` — Sentiment/tone scoring engine with explainable keyword attribution
+* `news_collector.py` — Scheduled Google News RSS collector and deduplication pipeline
+* `auth.py` — Salted password hashing, session management, and role-based access control
+* `index.html`, `login.html`, `dashboard.html` — Public portal and analyst/approver web interfaces
+* `dashboard.js`, `site.js`, `effects.js`, `sterling.css` — Frontend UI logic and styling
+* `watchlist.csv` / `watchlist.json` — Watchlist of 25 public figures
+* `phase2_collector_prototype.py` & `phase3_scoring_prototype.py` — Early standalone development prototypes
 
--------------------------
+---
 
-7. IF SOMETHING GOES WRONG
+## 6. Environment Configuration 
 
-"Python was not found"       Install Python from python.org and tick "Add python.exe to PATH"
-"Port 8000 is already in use" Sterling is already running in another window. Use that one.
-"This site can't be reached"  The server window is closed. Start it again.
-Forgot the password           Delete sterling.db and start again; the demo accounts come back.
-No real news appears          Check the internet, then press "Collect now" on the News collection page.
-
-
-Settings for advanced users (set before starting):
-  STERLING_AUTO_COLLECT=0         turn automatic collection off
-  STERLING_INTERVAL_MINUTES=30    minutes between automatic runs
-  STERLING_PORT=8000              the port number
+Set any of these environment variables before starting the server to customize runtime behavior:
+* `STERLING_AUTO_COLLECT=0` — Disable background news polling
+* `STERLING_INTERVAL_MINUTES=30` — Change collection interval (default: 30 mins)
+* `STERLING_PORT=8000` — Change local server port (default: 8000)
